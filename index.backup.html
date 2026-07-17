@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LOKALE | Simple, modern African social commerce.</title>
+    <meta name="description" content="LOKALE helps fashion brands and local businesses showcase and sell products through short-form video and social commerce.">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <img src="assets/logo-full.png" alt="Lokale" style="height: 32px; width: auto;">
+            </a>
+            <div class="nav-links">
+                <a href="#how-it-works">How It Works</a>
+                <a href="#features">Features</a>
+                <a href="#" class="open-vendor-modal">Become a Vendor</a>
+            </div>
+            <div class="nav-actions">
+                <a href="https://play.google.com/store/apps/details?id=com.lokaleza.lokalapp&pcampaignid=web_share" target="_blank" rel="noopener noreferrer" class="btn btn-primary nav-cta">Download App</a>
+                <div class="mobile-menu-btn">
+                    <i data-lucide="menu"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg-grid"></div>
+        <div class="hero-glow-blob"></div>
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <h1 class="hero-title">Turn your followers <br>into <span class="text-yellow">customers</span> <br>on Lokale.</h1>
+                <p class="hero-subtitle">No more DMing a stranger to ask if they still have your size — watch, tap, and it's yours.</p>
+                <div class="hero-cta-group">
+                    <a href="https://play.google.com/store/apps/details?id=com.lokaleza.lokalapp&pcampaignid=web_share" target="_blank" rel="noopener noreferrer" class="btn btn-primary"><i data-lucide="download" style="margin-right: 8px; width: 20px; height: 20px;"></i> Download App</a>
+                    <button class="btn btn-secondary open-vendor-modal"><i data-lucide="store" style="margin-right: 8px; width: 20px; height: 20px;"></i> Become a Vendor</button>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-number text-yellow" style="font-size: 1.5rem;">Now onboarding local fashion brands</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="phone-mockup">
+                    <div class="phone-crop">
+                        <img src="assets/new_hero_mockup.png" alt="Lokale App Feed" />
+                    </div>
+                    <!-- Minimal floating UI elements -->
+                    <div class="floating-badge badge-1">
+                        <i data-lucide="shopping-bag"></i> <span>Shop Local</span>
+                    </div>
+                    <div class="floating-badge badge-2">
+                        <i data-lucide="video"></i> <span>Watch & Buy</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Marquee Section -->
+    <div class="marquee-section">
+        <div class="marquee-content">
+            <span>TOWNSHIP FASHION <span class="dot">·</span></span>
+            <span>LOCAL BRANDS <span class="dot">·</span></span>
+            <span>YOUTH CULTURE <span class="dot">·</span></span>
+            <span>CONTENT COMMERCE <span class="dot">·</span></span>
+            <span>PROUDLY SA <span class="dot">·</span></span>
+            <span>MOVEMENT <span class="dot">·</span></span>
+            <!-- duplicate for seamless loop -->
+            <span>TOWNSHIP FASHION <span class="dot">·</span></span>
+            <span>LOCAL BRANDS <span class="dot">·</span></span>
+            <span>YOUTH CULTURE <span class="dot">·</span></span>
+            <span>CONTENT COMMERCE <span class="dot">·</span></span>
+            <span>PROUDLY SA <span class="dot">·</span></span>
+            <span>MOVEMENT <span class="dot">·</span></span>
+        </div>
+    </div>
+
+    <!-- Trusted Local Brands -->
+    <section class="trusted-brands">
+        <div class="container">
+            <h2 class="section-title text-center">Trusted Local Brands</h2>
+            <p class="section-subtitle text-center">Discover authentic streetwear and local fashion culture.</p>
+            <div class="brand-grid">
+                <!-- Brand 1 -->
+                <div class="brand-card">
+                    <div class="brand-image-wrapper">
+                        <img src="assets/shovel-brand-new.jpg" alt="Shovelafrica">
+                    </div>
+                    <div class="brand-info">
+                        <h3>@Shovelafrica</h3>
+                        <p>Streetwear</p>
+                    </div>
+                </div>
+                
+                <!-- Brand 2 -->
+                <div class="brand-card">
+                    <div class="brand-image-wrapper">
+                        <img src="assets/rampechane-brand.jpg" alt="Rampechane">
+                    </div>
+                    <div class="brand-info">
+                        <h3>@Rampechane</h3>
+                        <p>Modern Heritage</p>
+                    </div>
+                </div>
+                <div class="brand-card join-card">
+                    <div class="join-content">
+                        <div class="join-icon"><i data-lucide="plus"></i></div>
+                        <h3>Your Brand Here</h3>
+                        <p>Join the movement</p>
+                        <button class="btn-text open-vendor-modal">Apply Now <i data-lucide="arrow-right"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="how-it-works">
+        <div class="container">
+            <h2 class="section-title text-center">How It Works</h2>
+            <div class="steps-grid">
+                <div class="step-card" style="padding: 0; overflow: hidden; display: flex; flex-direction: column; border: none; background: #000;">
+                    <div style="flex-grow: 1; display: flex; justify-content: center; align-items: center;">
+                        <img src="assets/app-ss-new-3.jpg" alt="Discover Feed" style="width: 100%; object-fit: contain;">
+                    </div>
+                    <div style="padding: 24px; background: var(--bg-surface);">
+                        <h3>1. Discover Products</h3>
+                        <p>Scroll through a feed of high-quality short-form videos featuring local fashion and lifestyle products.</p>
+                    </div>
+                </div>
+                <div class="step-card" style="padding: 0; overflow: hidden; display: flex; flex-direction: column; border: none; background: #000;">
+                    <div style="flex-grow: 1; display: flex; justify-content: center; align-items: center;">
+                        <img src="assets/app-ss-new-2.jpg" alt="Watch Content" style="width: 100%; object-fit: contain;">
+                    </div>
+                    <div style="padding: 24px; background: var(--bg-surface);">
+                        <h3>2. Watch Content</h3>
+                        <p>See how it looks, fits, and moves. Every video is shoppable with a direct link to the product.</p>
+                    </div>
+                </div>
+                <div class="step-card" style="padding: 0; overflow: hidden; display: flex; flex-direction: column; border: none; background: #000;">
+                    <div style="flex-grow: 1; display: flex; justify-content: center; align-items: center;">
+                        <img src="assets/app-ss-new-1.jpg" alt="Buy Directly" style="width: 100%; object-fit: contain;">
+                    </div>
+                    <div style="padding: 24px; background: var(--bg-surface);">
+                        <h3>3. Buy Directly</h3>
+                        <p>Tap to purchase without leaving the app. Secure checkout and fast delivery to your door.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="features">
+        <div class="container">
+            <h2 class="section-title text-center">Built for the Next Generation</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i data-lucide="smartphone"></i></div>
+                    <h4>Mobile First Experience</h4>
+                    <p>Designed perfectly for modern mobile shoppers and creators on the go.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i data-lucide="store"></i></div>
+                    <h4>Vendor Stores</h4>
+                    <p>Dedicated digital storefronts tailored for local fashion businesses.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i data-lucide="shield-check"></i></div>
+                    <h4>Secure Checkout</h4>
+                    <p>Safe, fast, and reliable payments built right into the app experience.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i data-lucide="truck"></i></div>
+                    <h4>Local Delivery</h4>
+                    <p>Seamlessly integrated delivery solutions directly to your area.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i data-lucide="users"></i></div>
+                    <h4>Community Marketplace</h4>
+                    <p>Connect directly with creators, designers, and local brands.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i data-lucide="trending-up"></i></div>
+                    <h4>Social Commerce</h4>
+                    <p>The future of shopping through social discovery and authentic content.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vendor Growth Section -->
+    <section id="vendor" class="vendor-growth">
+        <div class="container vendor-split">
+            <div class="vendor-image">
+                <img src="assets/streetwear_model_1_1778668174308.png" alt="Vendor Dashboard">
+            </div>
+            <div class="vendor-content">
+                <h2 class="section-title">Grow Your Brand. <br> Be Seen.</h2>
+                <p>Lokale gives local brands the platform they deserve to sell, scale, and connect with real local customers.</p>
+                <ul class="vendor-benefits">
+                    <li>
+                        <div class="benefit-icon"><i data-lucide="check"></i></div>
+                        <span>Turn content into direct sales</span>
+                    </li>
+                    <li>
+                        <div class="benefit-icon"><i data-lucide="check"></i></div>
+                        <span>Reach a wider, engaged local audience</span>
+                    </li>
+                    <li>
+                        <div class="benefit-icon"><i data-lucide="check"></i></div>
+                        <span>Build your digital storefront effortlessly</span>
+                    </li>
+                </ul>
+                <button class="btn btn-primary mt-4 open-vendor-modal">Start Selling on LOKALE</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- App CTA Section -->
+    <section class="app-cta text-center">
+        <div class="container">
+            <div class="cta-glow"></div>
+            <div class="cta-content">
+                <h2 class="cta-title">Join the <span class="text-yellow">LOKALE</span> Movement</h2>
+                <p class="cta-desc">Sign up. Set up. Sell local. Buy local.<br>Together, we're building the future of local business.</p>
+                
+                <div class="cta-buttons">
+                    <a href="https://play.google.com/store/apps/details?id=com.lokaleza.lokalapp&pcampaignid=web_share" target="_blank" rel="noopener noreferrer" class="btn btn-primary"><i data-lucide="download"></i> Download Now!</a>
+                </div>
+
+                <div class="cta-store">
+                    <span class="store-label" style="display:block; text-align:center; width:100%; margin-bottom: 12px;">AVAILABLE ON</span>
+                    <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+                        <a href="https://play.google.com/store/apps/details?id=com.lokaleza.lokalapp&pcampaignid=web_share" target="_blank" rel="noopener noreferrer" class="play-store-custom">
+                            <svg viewBox="0 0 512 512" width="24" height="24">
+                                <path fill="#000" d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0zm425.2 225.6l-58.9-34.1-65.7 64.5 65.7 64.5 60.1-34.1c18-14.3 18-46.5-1.2-60.8zM104.6 499l280.8-161.2-60.1-60.1L104.6 499z"/>
+                            </svg>
+                            <div class="play-store-text">
+                                <span class="small">GET IT ON</span>
+                                <span class="large">Google Play</span>
+                            </div>
+                        </a>
+                        <a href="mailto:info@lokaleapp.co.za?subject=iOS App Waitlist" class="play-store-custom" style="opacity: 0.5; background: #333; color: #fff; cursor: not-allowed;" title="Coming Soon">
+                            <svg viewBox="0 0 384 512" width="24" height="24" style="fill: #fff;">
+                                <path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/>
+                            </svg>
+                            <div class="play-store-text">
+                                <span class="small">COMING SOON</span>
+                                <span class="large">App Store</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <a href="#" class="logo">
+                    <img src="assets/logo-full.png" alt="Lokale" style="height: 32px; width: auto;">
+                </a>
+                <p>Simple, modern African social commerce.</p>
+            </div>
+            <div class="footer-links">
+                <div class="link-group">
+                    <h4>Company</h4>
+                    <a href="about.html">About Us</a>
+                    <a href="mailto:info@lokaleapp.co.za">Contact</a>
+                </div>
+                <div class="link-group">
+                    <h4>Legal</h4>
+                    <a href="LOKALE Privacy Policy.pdf" target="_blank">Privacy Policy</a>
+                    <a href="terms.html">Terms of Service</a>
+                </div>
+                <div class="link-group">
+                    <h4>Social</h4>
+                    <div class="social-icons">
+                        <a href="https://instagram.com/lokaleapp" target="_blank">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+                        </a>
+                        <a href="https://x.com/lokaleapp" target="_blank">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l11.733 16h4.267l-11.733 -16z"/><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"/></svg>
+                        </a>
+                        <a href="https://facebook.com/lokaleapp" target="_blank">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>&copy; 2026 LOKALE. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Vendor Application Modal -->
+    <div id="vendor-modal" class="modal">
+        <div class="modal-content">
+            <button class="close-modal"><i data-lucide="x"></i></button>
+            <div class="modal-header">
+                <h2>Become a Vendor</h2>
+                <p>Join the LOKALE movement and turn your content into sales.</p>
+            </div>
+            <div id="vendor-success" class="modal-success hidden">
+                <div class="success-icon"><i data-lucide="check-circle"></i></div>
+                <h3>Application Received!</h3>
+                <p>Thanks — we'll be in touch within 48 hours.</p>
+                <button class="btn btn-primary close-modal-btn">Close</button>
+            </div>
+            <form id="vendor-form" class="modal-form">
+                <div class="form-group">
+                    <label for="business-name">Business Name</label>
+                    <input type="text" id="business-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="contact-person">Contact Person</label>
+                    <input type="text" id="contact-person" required>
+                </div>
+                <div class="form-group">
+                    <label for="contact-number">WhatsApp/Phone Number</label>
+                    <input type="tel" id="contact-number" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="social-handle">Instagram / TikTok Handle</label>
+                    <input type="text" id="social-handle" placeholder="@" required>
+                </div>
+                <div class="form-group">
+                    <label for="location">City / Area</label>
+                    <input type="text" id="location" required>
+                </div>
+                <div class="form-group">
+                    <label for="category">Product Category</label>
+                    <select id="category" required>
+                        <option value="">Select a category</option>
+                        <option value="Streetwear">Streetwear</option>
+                        <option value="Accessories">Accessories</option>
+                        <option value="Footwear">Footwear</option>
+                        <option value="Vintage/Thrift">Vintage / Thrift</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Submit Application</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

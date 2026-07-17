@@ -17,12 +17,14 @@
                 <img src="assets/logo-full.png" alt="Lokale" style="height: 32px; width: auto;">
             </a>
             <div class="nav-links">
-                <a href="#how-it-works">How It Works</a>
-                <a href="#features">Features</a>
-                <a href="#vendor">Become a Vendor</a>
+                <a href="#proof">See the app</a>
+                <a href="#split">For shoppers</a>
+                <a href="#split">For sellers</a>
+                <a href="#faq">FAQ</a>
             </div>
-            <div class="nav-actions">
-                <a href="https://play.google.com/store/apps/details?id=com.lokaleza.lokalapp&pcampaignid=web_share" target="_blank" rel="noopener noreferrer" class="btn btn-primary nav-cta">Download App</a>
+            <div class="nav-actions" style="display: flex; gap: 12px; align-items: center;">
+                <a href="#waitlist" class="btn btn-secondary nav-cta" style="padding: 10px 16px; font-size: 0.875rem;">iOS Waitlist</a>
+                <a href="https://play.google.com/store/apps/details?id=com.lokaleza.lokalapp&pcampaignid=web_share" target="_blank" rel="noopener noreferrer" class="btn btn-primary nav-cta" style="padding: 10px 16px; font-size: 0.875rem;">Android</a>
                 <div class="mobile-menu-btn">
                     <i data-lucide="menu"></i>
                 </div>
@@ -36,20 +38,15 @@
         <div class="hero-glow-blob"></div>
         <div class="container hero-grid">
             <div class="hero-content">
-                <h1 class="hero-title">Discover <br><span class="text-yellow">Local Brands</span><br>Through Content.</h1>
-                <p class="hero-subtitle">LOKALE helps fashion brands and local businesses showcase and sell products through short-form video and social commerce.</p>
-                <div class="hero-cta-group">
-                    <a href="https://play.google.com/store/apps/details?id=com.lokaleza.lokalapp&pcampaignid=web_share" target="_blank" rel="noopener noreferrer" class="btn btn-primary"><i data-lucide="download" style="margin-right: 8px; width: 20px; height: 20px;"></i> Download App</a>
-                    <button class="btn btn-secondary"><i data-lucide="store" style="margin-right: 8px; width: 20px; height: 20px;"></i> Become a Vendor</button>
+                <h1 class="hero-title">Turn your followers <br>into <span class="text-yellow">customers</span> <br>on Lokale.</h1>
+                <p class="hero-subtitle">No more DMing a stranger to ask if they still have your size — watch, tap, and buy directly from your favorite local brands.</p>
+                <div class="hero-cta-group" style="display: flex; gap: 16px; flex-wrap: wrap;">
+                    <a href="https://play.google.com/store/apps/details?id=com.lokaleza.lokalapp&pcampaignid=web_share" target="_blank" rel="noopener noreferrer" class="btn btn-primary"><i data-lucide="download" style="margin-right: 8px; width: 20px; height: 20px;"></i> Get it on Google Play</a>
+                    <a href="#waitlist" class="btn btn-secondary" onclick="document.getElementById('waitlist').scrollIntoView({behavior: 'smooth'}); return false;"><i data-lucide="mail" style="margin-right: 8px; width: 20px; height: 20px;"></i> Join iOS Waitlist</a>
                 </div>
                 <div class="hero-stats">
                     <div class="stat">
-                        <span class="stat-number text-yellow">500+</span>
-                        <span class="stat-label">LOCAL BRANDS</span>
-                    </div>
-                    <div class="stat">
-                        <span class="stat-number text-yellow">10k+</span>
-                        <span class="stat-label">HAPPY SHOPPERS</span>
+                        <span class="stat-number text-yellow" style="font-size: 1.25rem;">Now onboarding South African streetwear brands</span>
                     </div>
                 </div>
             </div>
@@ -89,27 +86,108 @@
         </div>
     </div>
 
+    <!-- Proof Strip -->
+    <section id="proof" style="padding: 60px 0; background: #000; border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
+        <div class="container">
+            <h2 class="text-center" style="margin-bottom: 40px; font-size: 1.5rem; color: var(--text-secondary);">The app is live. Real creators, real sales.</h2>
+            <div class="proof-gallery">
+                <img src="assets/app-ss-new-3.jpg" alt="Feed">
+                <img src="assets/app-ss-new-2.jpg" alt="Explore">
+                <img src="assets/app-ss-new-1.jpg" alt="Checkout">
+            </div>
+        </div>
+    </section>
+
+    <!-- Shopper vs Seller Split -->
+    <section id="split" style="padding: 100px 0;">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px;">
+                <!-- Shoppers -->
+                <div class="brand-card" style="padding: 40px; background: var(--bg-surface);">
+                    <h2 style="font-size: 2rem; margin-bottom: 16px; color: var(--brand-yellow);">For Shoppers</h2>
+                    <p style="color: var(--text-secondary); margin-bottom: 32px; font-size: 1.125rem;">Discover and buy from the best local brands in one place.</p>
+                    <ul style="list-style: none; padding: 0; margin-bottom: 40px; display: flex; flex-direction: column; gap: 24px;">
+                        <li style="display: flex; gap: 16px;">
+                            <i data-lucide="video" style="color: var(--brand-yellow); flex-shrink: 0;"></i>
+                            <div>
+                                <h4 style="margin-bottom: 4px;">Scrollable Video Feed</h4>
+                                <p style="color: var(--text-secondary); font-size: 0.95rem;">See exactly how clothes fit and move before you buy.</p>
+                            </div>
+                        </li>
+                        <li style="display: flex; gap: 16px;">
+                            <i data-lucide="shopping-bag" style="color: var(--brand-yellow); flex-shrink: 0;"></i>
+                            <div>
+                                <h4 style="margin-bottom: 4px;">In-App Checkout</h4>
+                                <p style="color: var(--text-secondary); font-size: 0.95rem;">Tap to buy instantly. No more "DM for price".</p>
+                            </div>
+                        </li>
+                        <li style="display: flex; gap: 16px;">
+                            <i data-lucide="message-circle" style="color: var(--brand-yellow); flex-shrink: 0;"></i>
+                            <div>
+                                <h4 style="margin-bottom: 4px;">Direct Communication</h4>
+                                <p style="color: var(--text-secondary); font-size: 0.95rem;">Message the seller directly about sizing or collection.</p>
+                            </div>
+                        </li>
+                    </ul>
+
+                </div>
+                <!-- Sellers -->
+                <div class="brand-card" style="padding: 40px; background: var(--bg-surface);">
+                    <h2 style="font-size: 2rem; margin-bottom: 16px; color: #fff;">For Sellers</h2>
+                    <p style="color: var(--text-secondary); margin-bottom: 32px; font-size: 1.125rem;">Turn your content into a digital storefront that actually converts.</p>
+                    <ul style="list-style: none; padding: 0; margin-bottom: 40px; display: flex; flex-direction: column; gap: 24px;">
+                        <li style="display: flex; gap: 16px;">
+                            <i data-lucide="store" style="color: #fff; flex-shrink: 0;"></i>
+                            <div>
+                                <h4 style="margin-bottom: 4px;">Instant Storefront</h4>
+                                <p style="color: var(--text-secondary); font-size: 0.95rem;">List your products in minutes. We handle the shopping cart.</p>
+                            </div>
+                        </li>
+                        <li style="display: flex; gap: 16px;">
+                            <i data-lucide="trending-up" style="color: #fff; flex-shrink: 0;"></i>
+                            <div>
+                                <h4 style="margin-bottom: 4px;">High-Intent Buyers</h4>
+                                <p style="color: var(--text-secondary); font-size: 0.95rem;">Reach customers who are actively looking for local streetwear.</p>
+                            </div>
+                        </li>
+                        <li style="display: flex; gap: 16px;">
+                            <i data-lucide="credit-card" style="color: #fff; flex-shrink: 0;"></i>
+                            <div>
+                                <h4 style="margin-bottom: 4px;">Manage Own Logistics</h4>
+                                <p style="color: var(--text-secondary); font-size: 0.95rem;">You arrange collection or delivery directly with your buyer.</p>
+                            </div>
+                        </li>
+                    </ul>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Trusted Local Brands -->
     <section class="trusted-brands">
         <div class="container">
             <h2 class="section-title text-center">Trusted Local Brands</h2>
             <p class="section-subtitle text-center">Discover authentic streetwear and local fashion culture.</p>
             <div class="brand-grid">
+                <!-- Brand 1 -->
                 <div class="brand-card">
                     <div class="brand-image-wrapper">
-                        <img src="assets/streetwear_model_1_1778668174308.png" alt="Ramp Equine">
+                        <img src="assets/shovel-brand-new.jpg" alt="Shovelafrica">
                     </div>
                     <div class="brand-info">
-                        <h3>@AfroStylez</h3>
-                        <p>Urban Streetwear</p>
+                        <h3>@Shovelafrica</h3>
+                        <p>Streetwear</p>
                     </div>
                 </div>
+                
+                <!-- Brand 2 -->
                 <div class="brand-card">
                     <div class="brand-image-wrapper">
-                        <img src="assets/streetwear_model_2_1778668196870.png" alt="Kasi Edition">
+                        <img src="assets/rampechane-brand.jpg" alt="Rampechane">
                     </div>
                     <div class="brand-info">
-                        <h3>@KasiThreads</h3>
+                        <h3>@Rampechane</h3>
                         <p>Modern Heritage</p>
                     </div>
                 </div>
@@ -118,7 +196,7 @@
                         <div class="join-icon"><i data-lucide="plus"></i></div>
                         <h3>Your Brand Here</h3>
                         <p>Join the movement</p>
-                        <button class="btn-text">Apply Now <i data-lucide="arrow-right"></i></button>
+                        <button class="btn-text open-vendor-modal">Apply Now <i data-lucide="arrow-right"></i></button>
                     </div>
                 </div>
             </div>
@@ -126,187 +204,162 @@
     </section>
 
     <!-- How It Works -->
-    <section id="how-it-works" class="how-it-works">
+    <!-- How It Works -->
+    <section id="how-it-works" class="how-it-works" style="padding: 100px 0; border-top: 1px solid var(--border-color);">
         <div class="container">
-            <h2 class="section-title text-center">How It Works</h2>
-            <div class="steps-grid">
-                <div class="step-card">
-                    <div class="step-icon"><i data-lucide="search"></i></div>
-                    <h3>1. Discover Products</h3>
-                    <p>Find unique items from the best local fashion brands and creators.</p>
+            <h2 class="section-title text-center">How Lokale Works</h2>
+            
+            <h3 class="text-center" style="color: var(--brand-yellow); margin-top: 40px; margin-bottom: 24px; font-size: 1.5rem;">For Shoppers</h3>
+            <div class="steps-grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
+                <div class="step-card" style="padding: 32px; border: 1px solid var(--border-color); background: var(--bg-surface);">
+                    <div style="font-size: 2.5rem; color: var(--brand-yellow); margin-bottom: 24px;"><i data-lucide="play-circle" style="width: 48px; height: 48px;"></i></div>
+                    <h3 style="margin-bottom: 12px;">1. Watch</h3>
+                    <p style="color: var(--text-secondary); line-height: 1.6;">Scroll your feed and watch authentic short-form videos from local fashion creators.</p>
                 </div>
-                <div class="step-card">
-                    <div class="step-icon"><i data-lucide="play-circle"></i></div>
-                    <h3>2. Watch Content</h3>
-                    <p>See products in action through engaging short-form video content.</p>
+                <div class="step-card" style="padding: 32px; border: 1px solid var(--border-color); background: var(--bg-surface);">
+                    <div style="font-size: 2.5rem; color: var(--brand-yellow); margin-bottom: 24px;"><i data-lucide="heart" style="width: 48px; height: 48px;"></i></div>
+                    <h3 style="margin-bottom: 12px;">2. Like It</h3>
+                    <p style="color: var(--text-secondary); line-height: 1.6;">Find something you love? Every video is linked directly to the product being worn.</p>
                 </div>
-                <div class="step-card">
-                    <div class="step-icon"><i data-lucide="shopping-cart"></i></div>
-                    <h3>3. Buy Directly</h3>
-                    <p>Purchase instantly from the video with our secure checkout system.</p>
+                <div class="step-card" style="padding: 32px; border: 1px solid var(--border-color); background: var(--bg-surface);">
+                    <div style="font-size: 2.5rem; color: var(--brand-yellow); margin-bottom: 24px;"><i data-lucide="shopping-bag" style="width: 48px; height: 48px;"></i></div>
+                    <h3 style="margin-bottom: 12px;">3. Buy It</h3>
+                    <p style="color: var(--text-secondary); line-height: 1.6;">Tap to buy in-app, then arrange collection or delivery with the seller directly.</p>
+                </div>
+            </div>
+
+            <h3 class="text-center" style="color: #fff; margin-top: 80px; margin-bottom: 24px; font-size: 1.5rem;">For Vendors</h3>
+            <div class="steps-grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); max-width: 800px; margin: 0 auto;">
+                <div class="step-card" style="padding: 32px; border: 1px solid var(--border-color); background: var(--bg-surface);">
+                    <div style="font-size: 2.5rem; color: #fff; margin-bottom: 24px;"><i data-lucide="video" style="width: 48px; height: 48px;"></i></div>
+                    <h3 style="margin-bottom: 12px;">1. Post</h3>
+                    <p style="color: var(--text-secondary); line-height: 1.6;">Upload a video showing off your latest drop and link it to a product from your store.</p>
+                </div>
+                <div class="step-card" style="padding: 32px; border: 1px solid var(--border-color); background: var(--bg-surface);">
+                    <div style="font-size: 2.5rem; color: #fff; margin-bottom: 24px;"><i data-lucide="tag" style="width: 48px; height: 48px;"></i></div>
+                    <h3 style="margin-bottom: 12px;">2. Sell</h3>
+                    <p style="color: var(--text-secondary); line-height: 1.6;">Shoppers find your video organically and buy. You chat, fulfill, and keep your customers.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Features -->
-    <section id="features" class="features">
-        <div class="container">
-            <h2 class="section-title text-center">Built for the Next Generation</h2>
-            <div class="features-grid">
-                <div class="feature-card">
-                    <div class="feature-icon"><i data-lucide="smartphone"></i></div>
-                    <h4>Mobile First Experience</h4>
-                    <p>Designed perfectly for modern mobile shoppers and creators on the go.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon"><i data-lucide="store"></i></div>
-                    <h4>Vendor Stores</h4>
-                    <p>Dedicated digital storefronts tailored for local fashion businesses.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon"><i data-lucide="shield-check"></i></div>
-                    <h4>Secure Checkout</h4>
-                    <p>Safe, fast, and reliable payments built right into the app experience.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon"><i data-lucide="truck"></i></div>
-                    <h4>Local Delivery</h4>
-                    <p>Seamlessly integrated delivery solutions directly to your area.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon"><i data-lucide="users"></i></div>
-                    <h4>Community Marketplace</h4>
-                    <p>Connect directly with creators, designers, and local brands.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon"><i data-lucide="trending-up"></i></div>
-                    <h4>Social Commerce</h4>
-                    <p>The future of shopping through social discovery and authentic content.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Vendor Growth Section -->
-    <section id="vendor" class="vendor-growth">
-        <div class="container vendor-split">
-            <div class="vendor-image">
-                <img src="assets/designer_studio_1778668217591.png" alt="Vendor Growth">
-                <div class="image-overlay-card">
-                    <div class="overlay-icon"><i data-lucide="bar-chart-2"></i></div>
-                    <div>
-                        <div class="overlay-title">+240%</div>
-                        <div class="overlay-text">Average Growth</div>
-                    </div>
-                </div>
+    <!-- Founder Note Section -->
+    <section id="founder" style="padding: 100px 0; background: #050505; border-top: 1px solid var(--border-color);">
+        <div class="container vendor-split" style="align-items: center;">
+            <div class="vendor-image" style="border-radius: 24px; overflow: hidden; aspect-ratio: 1; border: 1px solid #333;">
+                <img src="assets/streetwear_model_1_1778668174308.png" alt="Tlotlo Dube" style="width: 100%; height: 100%; object-fit: cover;">
             </div>
             <div class="vendor-content">
-                <h2 class="section-title">Grow Your Brand. <br> Be Seen.</h2>
-                <p>Lokale gives local brands the platform they deserve to sell, scale, and connect with real local customers.</p>
-                <ul class="vendor-benefits">
-                    <li>
-                        <div class="benefit-icon"><i data-lucide="check"></i></div>
-                        <span>Turn content into direct sales</span>
-                    </li>
-                    <li>
-                        <div class="benefit-icon"><i data-lucide="check"></i></div>
-                        <span>Reach a wider, engaged local audience</span>
-                    </li>
-                    <li>
-                        <div class="benefit-icon"><i data-lucide="check"></i></div>
-                        <span>Build your digital storefront effortlessly</span>
-                    </li>
-                </ul>
-                <button class="btn btn-primary mt-4">Start Selling on LOKALE</button>
+                <h3 style="color: var(--brand-yellow); text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.875rem; margin-bottom: 16px;">A Note From The Founder</h3>
+                <h2 class="section-title" style="margin-bottom: 24px;">Built for our culture.</h2>
+                <p style="color: var(--text-secondary); font-size: 1.125rem; line-height: 1.8; margin-bottom: 32px;">
+                    "Lokale was born because I saw incredible local streetwear brands struggling to sell online without massive budgets or complex websites. We built this platform so that anyone making great clothes in South Africa can pick up their phone, shoot a video, and start selling directly to the culture that loves them."
+                </p>
+                <div style="display: flex; align-items: center; gap: 16px;">
+                    <div>
+                        <h4 style="color: #fff; margin: 0; font-size: 1.125rem;">Tlotlo Dube</h4>
+                        <p style="color: var(--text-secondary); margin: 0; font-size: 0.875rem;">Founder, Lokale</p>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- Testimonials Section -->
-    <section class="testimonials">
-        <div class="container">
-            <h2 class="section-title">More than a platform. A <br><span class="text-yellow">movement.</span></h2>
+    <!-- FAQ Section -->
+    <section id="faq" style="padding: 100px 0;">
+        <div class="container" style="max-width: 800px; margin: 0 auto;">
+            <h2 class="section-title text-center" style="margin-bottom: 60px;">Frequently Asked Questions</h2>
             
-            <div class="testimonials-grid">
-                <!-- Card 1 -->
-                <div class="testimonial-card">
-                    <div class="quote-icon"><i data-lucide="quote"></i></div>
-                    <p class="testimonial-text">"LOKALE gave my hustle a home. My followers can finally buy without leaving the video."</p>
-                    <div class="testimonial-author">
-                        <div class="author-avatar">L</div>
-                        <div class="author-info">
-                            <h4>Lebo M.</h4>
-                            <p>Local seller · Johannesburg</p>
-                        </div>
+            <style>
+                .proof-gallery { display: flex; justify-content: center; gap: 24px; overflow-x: auto; padding-bottom: 16px; scroll-snap-type: x mandatory; }
+                .proof-gallery img { height: 400px; width: auto; border-radius: 20px; border: 1px solid #333; scroll-snap-align: center; flex-shrink: 0; }
+                @media (max-width: 768px) { .proof-gallery { justify-content: flex-start; padding: 0 20px 20px; } .proof-gallery img { height: 320px; } }
+                details > summary::-webkit-details-marker { display: none; }
+                details[open] summary i { transform: rotate(180deg); }
+                details summary i { transition: transform 0.2s ease; }
+            </style>
+            <div style="display: flex; flex-direction: column; gap: 16px;">
+                <details style="background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 16px;">
+                    <summary style="padding: 24px; color: #fff; font-size: 1.125rem; font-weight: 600; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center;">
+                        Is delivery included?
+                        <i data-lucide="chevron-down" style="color: var(--brand-yellow);"></i>
+                    </summary>
+                    <div style="padding: 0 24px 24px 24px;">
+                        <p style="color: var(--text-secondary); line-height: 1.6; margin: 0;">No. Lokale does not handle delivery right now. When you buy an item, you arrange collection or delivery directly with the seller.</p>
                     </div>
-                </div>
+                </details>
                 
-                <!-- Card 2 -->
-                <div class="testimonial-card">
-                    <div class="quote-icon"><i data-lucide="quote"></i></div>
-                    <p class="testimonial-text">"It feels like TikTok meets the spaza shop. I shop and support neighbours at the same time."</p>
-                    <div class="testimonial-author">
-                        <div class="author-avatar" style="background-color: var(--brand-yellow);">T</div>
-                        <div class="author-info">
-                            <h4>Thando K.</h4>
-                            <p>Buyer · Cape Town</p>
-                        </div>
+                <details style="background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 16px;">
+                    <summary style="padding: 24px; color: #fff; font-size: 1.125rem; font-weight: 600; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center;">
+                        Which cities are you live in?
+                        <i data-lucide="chevron-down" style="color: var(--brand-yellow);"></i>
+                    </summary>
+                    <div style="padding: 0 24px 24px 24px;">
+                        <p style="color: var(--text-secondary); line-height: 1.6; margin: 0;">We are a proudly South African platform, currently onboarding brands nationwide.</p>
                     </div>
-                </div>
-                
-                <!-- Card 3 -->
-                <div class="testimonial-card">
-                    <div class="quote-icon"><i data-lucide="quote"></i></div>
-                    <p class="testimonial-text">"I post once and people are messaging me to buy. This is what local commerce should be."</p>
-                    <div class="testimonial-author">
-                        <div class="author-avatar" style="background-color: var(--brand-yellow);">S</div>
-                        <div class="author-info">
-                            <h4>Sipho N.</h4>
-                            <p>Creator · Soweto</p>
-                        </div>
+                </details>
+
+                <details style="background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 16px;">
+                    <summary style="padding: 24px; color: #fff; font-size: 1.125rem; font-weight: 600; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center;">
+                        Is payment secure?
+                        <i data-lucide="chevron-down" style="color: var(--brand-yellow);"></i>
+                    </summary>
+                    <div style="padding: 0 24px 24px 24px;">
+                        <p style="color: var(--text-secondary); line-height: 1.6; margin: 0;">Yes. We use industry-standard secure payment gateways to process all transactions safely within the app.</p>
                     </div>
-                </div>
-                
-                <!-- Card 4 -->
-                <div class="testimonial-card">
-                    <div class="quote-icon"><i data-lucide="quote"></i></div>
-                    <p class="testimonial-text">"Finally a platform that gets township style. The energy is unmatched."</p>
-                    <div class="testimonial-author">
-                        <div class="author-avatar" style="background-color: var(--brand-yellow);">N</div>
-                        <div class="author-info">
-                            <h4>Naledi R.</h4>
-                            <p>Buyer · Pretoria</p>
-                        </div>
+                </details>
+
+                <details style="background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 16px;">
+                    <summary style="padding: 24px; color: #fff; font-size: 1.125rem; font-weight: 600; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center;">
+                        How do I start selling?
+                        <i data-lucide="chevron-down" style="color: var(--brand-yellow);"></i>
+                    </summary>
+                    <div style="padding: 0 24px 24px 24px;">
+                        <p style="color: var(--text-secondary); line-height: 1.6; margin: 0;">Simply click "Become a Vendor" anywhere on this site to apply. We review all applications within 48 hours to ensure a high standard of brands on the platform.</p>
                     </div>
-                </div>
+                </details>
+
+                <details style="background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 16px;">
+                    <summary style="padding: 24px; color: #fff; font-size: 1.125rem; font-weight: 600; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center;">
+                        When is iOS coming?
+                        <i data-lucide="chevron-down" style="color: var(--brand-yellow);"></i>
+                    </summary>
+                    <div style="padding: 0 24px 24px 24px;">
+                        <p style="color: var(--text-secondary); line-height: 1.6; margin: 0;">Our iOS app is currently in closed beta. Join the waitlist at the bottom of this page to be notified the moment we launch on the App Store.</p>
+                    </div>
+                </details>
             </div>
         </div>
     </section>
 
     <!-- App CTA Section -->
-    <section class="app-cta text-center">
+    <section id="waitlist" class="app-cta text-center" style="padding: 100px 0; position: relative; overflow: hidden;">
         <div class="container">
             <div class="cta-glow"></div>
-            <div class="cta-content">
+            <div class="cta-content" style="max-width: 600px; margin: 0 auto; position: relative; z-index: 1;">
                 <h2 class="cta-title">Join the <span class="text-yellow">LOKALE</span> Movement</h2>
                 <p class="cta-desc">Sign up. Set up. Sell local. Buy local.<br>Together, we're building the future of local business.</p>
                 
-                <div class="cta-buttons">
-                    <a href="https://play.google.com/store/apps/details?id=com.lokaleza.lokalapp&pcampaignid=web_share" target="_blank" rel="noopener noreferrer" class="btn btn-primary"><i data-lucide="download"></i> Download Now!</a>
+                <div style="background: var(--bg-surface); padding: 32px; border-radius: 24px; border: 1px solid var(--border-color); margin-bottom: 40px;">
+                    <h3 style="margin-bottom: 16px; font-size: 1.25rem;">iOS Waitlist</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 24px;">Drop your email to get early access when we launch on the App Store.</p>
+                    <div data-tf-live="01KXR4CWHXF4JZMAG6X1HD3P72" style="max-width: 600px; margin: 0 auto;"></div><script src="//embed.typeform.com/next/embed.js"></script>
                 </div>
 
                 <div class="cta-store">
-                    <div class="store-label">NOW LIVE ON</div>
-                    <a href="https://play.google.com/store/apps/details?id=com.lokaleza.lokalapp&pcampaignid=web_share" target="_blank" rel="noopener noreferrer" class="play-store-custom">
-                        <svg viewBox="0 0 512 512" width="24" height="24">
-                            <path fill="#000" d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0zm425.2 225.6l-58.9-34.1-65.7 64.5 65.7 64.5 60.1-34.1c18-14.3 18-46.5-1.2-60.8zM104.6 499l280.8-161.2-60.1-60.1L104.6 499z"/>
-                        </svg>
-                        <div class="play-store-text">
-                            <span class="small">GET IT ON</span>
-                            <span class="large">Google Play</span>
-                        </div>
-                    </a>
+                    <span class="store-label" style="display:block; text-align:center; width:100%; margin-bottom: 16px; color: var(--text-secondary); font-size: 0.875rem; letter-spacing: 0.1em;">AVAILABLE NOW FOR ANDROID</span>
+                    <div style="display: flex; justify-content: center;">
+                        <a href="https://play.google.com/store/apps/details?id=com.lokaleza.lokalapp&pcampaignid=web_share" target="_blank" rel="noopener noreferrer" class="play-store-custom" style="transform: scale(1.1);">
+                            <svg viewBox="0 0 512 512" width="24" height="24">
+                                <path fill="#000" d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0zm425.2 225.6l-58.9-34.1-65.7 64.5 65.7 64.5 60.1-34.1c18-14.3 18-46.5-1.2-60.8zM104.6 499l280.8-161.2-60.1-60.1L104.6 499z"/>
+                            </svg>
+                            <div class="play-store-text">
+                                <span class="small">GET IT ON</span>
+                                <span class="large">Google Play</span>
+                            </div>
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
@@ -324,27 +377,22 @@
             <div class="footer-links">
                 <div class="link-group">
                     <h4>Company</h4>
-                    <a href="#">About Us</a>
-                    <a href="#">Careers</a>
-                    <a href="#">Contact</a>
+                    <a href="about.html">About Us</a>
+                    <a href="mailto:info@lokaleapp.co.za">Contact</a>
                 </div>
                 <div class="link-group">
-                    <h4>Legal & Contact</h4>
-                    <a href="#">Privacy Policy</a>
-                    <a href="#">Terms of Service</a>
-                    <a href="mailto:info@lokaleapp.co.za">info@lokaleapp.co.za</a>
+                    <h4>Legal</h4>
+                    <a href="LOKALE Privacy Policy.pdf" target="_blank">Privacy Policy</a>
+                    <a href="terms.html">Terms of Service</a>
                 </div>
                 <div class="link-group">
                     <h4>Social</h4>
                     <div class="social-icons">
-                        <a href="#" aria-label="Instagram">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                        <a href="https://www.facebook.com/profile.php?id=61553784557963" target="_blank" aria-label="Facebook">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
                         </a>
-                        <a href="#" aria-label="Twitter">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"></path></svg>
-                        </a>
-                        <a href="#" aria-label="Facebook">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                        <a href="https://www.instagram.com/lokaleapp/" target="_blank" aria-label="Instagram">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
                         </a>
                     </div>
                 </div>
@@ -354,6 +402,61 @@
             <p>&copy; 2026 LOKALE. All rights reserved.</p>
         </div>
     </footer>
+
+    <!-- Vendor Application Modal -->
+    <div id="vendor-modal" class="modal">
+        <div class="modal-content">
+            <button class="close-modal"><i data-lucide="x"></i></button>
+            <div class="modal-header">
+                <h2>Become a Vendor</h2>
+                <p>Join the LOKALE movement and turn your content into sales.</p>
+            </div>
+            <div id="vendor-success" class="modal-success hidden">
+                <div class="success-icon"><i data-lucide="check-circle"></i></div>
+                <h3>Application Received!</h3>
+                <p>Thanks — we'll be in touch within 48 hours.</p>
+                <button class="btn btn-primary close-modal-btn">Close</button>
+            </div>
+            <form id="vendor-form" class="modal-form">
+                <div class="form-group">
+                    <label for="business-name">Business Name</label>
+                    <input type="text" id="business-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="contact-person">Contact Person</label>
+                    <input type="text" id="contact-person" required>
+                </div>
+                <div class="form-group">
+                    <label for="contact-number">WhatsApp/Phone Number</label>
+                    <input type="tel" id="contact-number" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="social-handle">Instagram / TikTok Handle</label>
+                    <input type="text" id="social-handle" placeholder="@" required>
+                </div>
+                <div class="form-group">
+                    <label for="location">City / Area</label>
+                    <input type="text" id="location" required>
+                </div>
+                <div class="form-group">
+                    <label for="category">Product Category</label>
+                    <select id="category" required>
+                        <option value="">Select a category</option>
+                        <option value="Streetwear">Streetwear</option>
+                        <option value="Accessories">Accessories</option>
+                        <option value="Footwear">Footwear</option>
+                        <option value="Vintage/Thrift">Vintage / Thrift</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Submit Application</button>
+            </form>
+        </div>
+    </div>
 
     <script>
         // Initialize Lucide icons
