@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - LOKALE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .about-hero {
+            padding: 160px 24px 80px;
+            text-align: center;
+            position: relative;
+        }
+        .about-hero h1 {
+            font-size: 4rem;
+            margin-bottom: 24px;
+            color: #ffffff;
+            letter-spacing: -0.02em;
+        }
+        .about-hero h1 span {
+            color: var(--brand-yellow);
+        }
+        .about-hero p {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto 40px;
+            line-height: 1.6;
+        }
+        
+        .about-content {
+            padding: 80px 24px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .mission-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+            margin-bottom: 80px;
+        }
+        
+        .mission-card {
+            background-color: var(--bg-surface);
+            padding: 40px;
+            border-radius: 24px;
+            border: 1px solid var(--border-color);
+        }
+        
+        .mission-card h3 {
+            font-size: 1.5rem;
+            color: var(--text-primary);
+            margin-bottom: 16px;
+        }
+        
+        .mission-card p {
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+        
+        .story-section {
+            background-color: #050505;
+            padding: 60px;
+            border-radius: 32px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 80px;
+        }
+        
+        .story-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 24px;
+            color: #ffffff;
+        }
+        
+        .story-section p {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+            line-height: 1.8;
+        }
+        
+        .about-cta {
+            text-align: center;
+            padding: 80px 24px;
+            margin-bottom: 80px;
+        }
+        .about-cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 24px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <img src="assets/logo-full.png" alt="Lokale" style="height: 32px; width: auto;">
+            </a>
+            <div class="nav-actions">
+                <a href="index.html" class="btn btn-secondary nav-cta">Back to Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="about-hero">
+            <div class="hero-glow" style="top: 20%; left: 50%; transform: translateX(-50%); width: 40vw; height: 40vw;"></div>
+            <h1>Built for <span>Local</span> Brands.</h1>
+            <p>LOKALE is more than a platform. We are a movement dedicated to turning scrolls into sales for local fashion brands, creators, and businesses.</p>
+        </section>
+
+        <section class="about-content">
+            <div class="mission-grid">
+                <div class="mission-card">
+                    <h3>Our Mission</h3>
+                    <p>To empower local creators and brands by providing a seamless, authentic video commerce platform where your products don't just get seen—they get bought.</p>
+                </div>
+                <div class="mission-card">
+                    <h3>The Problem</h3>
+                    <p>Traditional e-commerce is static and social media algorithms are unpredictable. Brands struggle to convert likes into actual sales without leaving the app.</p>
+                </div>
+                <div class="mission-card">
+                    <h3>The Solution</h3>
+                    <p>A native social commerce experience. Shoppable short-form videos where customers can watch, engage, and buy directly with zero friction.</p>
+                </div>
+            </div>
+
+            <div class="story-section">
+                <h2>Our Story</h2>
+                <p>LOKALE was born out of a simple observation: local fashion and streetwear brands produce incredible, high-quality products, but rely on fragmented systems to sell them. We watched brands use Instagram for discovery, WhatsApp for communication, and manual bank transfers for payment.</p>
+                <p>We built LOKALE to bring it all into one place. By combining the engaging format of short-form video with a robust checkout system, we give local brands the professional, seamless storefront they deserve.</p>
+            </div>
+        </section>
+
+        <section class="about-cta">
+            <h2>Ready to grow your brand?</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 32px; font-size: 1.125rem;">Join the movement and start selling on LOKALE today.</p>
+            <button class="btn btn-primary open-vendor-modal" style="font-size: 1.125rem; padding: 16px 32px;">Become a Vendor</button>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <a href="index.html" class="logo">
+                    <img src="assets/logo-full.png" alt="Lokale" style="height: 32px; width: auto;">
+                </a>
+                <p>Simple, modern African social commerce.</p>
+            </div>
+            <div class="footer-links">
+                <div class="link-group">
+                    <h4>Company</h4>
+                    <a href="about.html">About Us</a>
+                    <a href="mailto:info@lokaleapp.co.za">Contact</a>
+                </div>
+                <div class="link-group">
+                    <h4>Legal</h4>
+                    <a href="LOKALE Privacy Policy.pdf" target="_blank">Privacy Policy</a>
+                    <a href="terms.html">Terms of Service</a>
+                </div>
+                <div class="link-group">
+                    <h4>Social</h4>
+                    <div class="social-icons">
+                        <a href="https://instagram.com/lokaleapp" target="_blank">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+                        </a>
+                        <a href="https://x.com/lokaleapp" target="_blank">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l11.733 16h4.267l-11.733 -16z"/><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"/></svg>
+                        </a>
+                        <a href="https://facebook.com/lokaleapp" target="_blank">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>&copy; 2026 LOKALE. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Vendor Application Modal -->
+    <div id="vendor-modal" class="modal">
+        <div class="modal-content">
+            <button class="close-modal"><i data-lucide="x"></i></button>
+            <div class="modal-header">
+                <h2>Become a Vendor</h2>
+                <p>Join the LOKALE movement and turn your content into sales.</p>
+            </div>
+            <div id="vendor-success" class="modal-success hidden">
+                <div class="success-icon"><i data-lucide="check-circle"></i></div>
+                <h3>Application Received!</h3>
+                <p>Thanks — we'll be in touch within 48 hours.</p>
+                <button class="btn btn-primary close-modal-btn">Close</button>
+            </div>
+            <form id="vendor-form" class="modal-form">
+                <div class="form-group">
+                    <label for="business-name">Business Name</label>
+                    <input type="text" id="business-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="contact-person">Contact Person</label>
+                    <input type="text" id="contact-person" required>
+                </div>
+                <div class="form-group">
+                    <label for="contact-number">WhatsApp/Phone Number</label>
+                    <input type="tel" id="contact-number" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="social-handle">Instagram / TikTok Handle</label>
+                    <input type="text" id="social-handle" placeholder="@" required>
+                </div>
+                <div class="form-group">
+                    <label for="location">City / Area</label>
+                    <input type="text" id="location" required>
+                </div>
+                <div class="form-group">
+                    <label for="category">Product Category</label>
+                    <select id="category" required>
+                        <option value="">Select a category</option>
+                        <option value="Streetwear">Streetwear</option>
+                        <option value="Accessories">Accessories</option>
+                        <option value="Footwear">Footwear</option>
+                        <option value="Vintage/Thrift">Vintage / Thrift</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Submit Application</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

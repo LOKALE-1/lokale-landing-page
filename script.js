@@ -5,20 +5,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (mobileMenuBtn) {
         mobileMenuBtn.addEventListener('click', () => {
-            // A simple toggle for now, in a real app this would be a full screen menu or a dropdown
-            if (navLinks.style.display === 'flex') {
-                navLinks.style.display = 'none';
-            } else {
-                navLinks.style.display = 'flex';
-                navLinks.style.flexDirection = 'column';
-                navLinks.style.position = 'absolute';
-                navLinks.style.top = '100%';
-                navLinks.style.left = '0';
-                navLinks.style.width = '100%';
-                navLinks.style.backgroundColor = 'rgba(0,0,0,0.95)';
-                navLinks.style.padding = '20px';
-                navLinks.style.backdropFilter = 'blur(10px)';
-            }
+            navLinks.classList.toggle('mobile-open');
+        });
+
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('mobile-open');
+            });
         });
     }
 
@@ -57,5 +50,54 @@ document.addEventListener('DOMContentLoaded', () => {
         el.style.transform = "translateY(30px)";
         el.style.transition = "opacity 0.6s ease-out, transform 0.6s ease-out";
         observer.observe(el);
+    });
+    // Vendor Modal Logic
+    const vendorModal = document.getElementById('vendor-modal');
+    const vendorBtns = document.querySelectorAll('.open-vendor-modal');
+    const closeBtns = document.querySelectorAll('.close-modal, .close-modal-btn');
+    const vendorForm = document.getElementById('vendor-form');
+    const vendorSuccess = document.getElementById('vendor-success');
+
+    vendorBtns.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            vendorModal.classList.add('active');
+            vendorForm.classList.remove('hidden');
+            vendorSuccess.classList.add('hidden');
+            vendorForm.reset();
+        });
+    });
+
+    closeBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            vendorModal.classList.remove('active');
+        });
+    });
+
+    vendorModal.addEventListener('click', (e) => {
+        if (e.target === vendorModal) {
+            vendorModal.classList.remove('active');
+        }
+    });
+
+    vendorForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const businessName = document.getElementById('business-name').value;
+        const contactPerson = document.getElementById('contact-person').value;
+        const phone = document.getElementById('contact-number').value;
+        const email = document.getElementById('email').value;
+        const handle = document.getElementById('social-handle').value;
+        const location = document.getElementById('location').value;
+        const category = document.getElementById('category').value;
+
+        const subject = encodeURIComponent(`New Vendor Application: ${businessName}`);
+        const body = encodeURIComponent(
+            `Business Name: ${businessName}\nContact Person: ${contactPerson}\nPhone/WhatsApp: ${phone}\nEmail: ${email}\nSocial Handle: ${handle}\nLocation: ${location}\nCategory: ${category}\n`
+        );
+
+        window.location.href = `mailto:info@lokaleapp.co.za?subject=${subject}&body=${body}`;
+
+        vendorForm.classList.add('hidden');
+        vendorSuccess.classList.remove('hidden');
     });
 });
