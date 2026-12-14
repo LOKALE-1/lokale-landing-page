@@ -1,0 +1,16 @@
+{
+  "name": "lokale-landing-page",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LOKALE helps fashion brands and local businesses showcase and sell products through short-form video and social commerce.",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "node --check server.js",
+    "lint": "node --check server.js && node --check script.js && node --check data.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

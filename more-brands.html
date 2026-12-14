@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lokale — Founding Brands</title>
+    <link rel="stylesheet" href="more-brand-style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="container nav-inner">
+        <a href="index.html" class="logo">
+          <img
+            src="assets/logo-full.png"
+            alt="Lokale"
+            style="height: 32px; width: auto"
+          />
+        </a>
+        <nav class="nav-links">
+          <a href="index.html#experience">Shop &amp; Sell</a>
+          <a href="index.html#proof">See the app</a>
+          <a href="more-brands.html">Brands</a>
+          <a href="index.html#faq">FAQ</a>
+        </nav>
+        <a href="#download" class="btn-primary header-cta">Download app</a>
+        <button
+          class="menu-toggle"
+          aria-label="Open menu"
+          aria-expanded="false"
+        >
+          ☰
+        </button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <div class="eyebrow">Founding Brands</div>
+        <h1>South African fashion,</h1>
+        <span class="highlight">straight from the brand.</span>
+        <p>
+          Meet the founding brands building Lokale. Watch the drop, tap the
+          product, buy it in the app.
+        </p>
+        <div class="store-buttons" id="download">
+          <a
+            href="https://apps.apple.com/app/lokaleapp/id6789483098"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-primary"
+            >Download on the App Store</a
+          >
+          <a
+            href="https://play.google.com/store/apps/details?id=com.lokaleza.lokalapp&pcampaignid=web_share"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-secondary"
+            >Get it on Google Play</a
+          >
+        </div>
+      </section>
+
+      <section id="brands">
+        <div class="filters" role="tablist" aria-label="Brand categories">
+          <button class="filter-pill active" data-filter="All">All</button>
+          <button class="filter-pill" data-filter="Fashion">Fashion</button>
+          <button class="filter-pill" data-filter="Modern Heritage">
+            Modern Heritage
+          </button>
+          <button class="filter-pill" data-filter="Footwear">Footwear</button>
+          <button class="filter-pill" data-filter="Accessories">
+            Accessories
+          </button>
+        </div>
+
+        <div class="brands-grid" id="brandsGrid">
+          <article class="brand-card join-card" data-category="All">
+            <a href="#for-brands" class="brand-photo">
+              <span class="plus-circle">+</span>
+              <span>
+                Download Lokale, create your brand account and list your
+                products.
+              </span>
+            </a>
+            <div class="brand-meta">
+              <a href="#for-brands">Your brand here</a>
+              <span>↗</span>
+            </div>
+            <div class="join-sub">Join the founding brands</div>
+          </article>
+        </div>
+      </section>
+
+      <section class="for-brands" id="for-brands">
+        <div class="eyebrow">For Brands</div>
+        <h2>Selling South African fashion? Join the founding brands.</h2>
+        <p>
+          Download Lokale, create your brand account, list your products and
+          post your first video.
+        </p>
+        <div class="cta-group">
+          <a href="#download" class="btn-primary">Download Lokale</a>
+          <a href="vendor-agreement.html" class="btn-secondary"
+            >Read the vendor agreement</a
+          >
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        <div class="footer-top">
+          <div>
+            <a href="index.html" class="logo">
+              <img
+                src="assets/logo-full.png"
+                alt="Lokale"
+                style="height: 32px; width: auto"
+              />
+            </a>
+            <div>Built for South African fashion brands.</div>
+          </div>
+          <div class="footer-links">
+            <a href="about.html">About</a>
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="terms.html">Terms of Service</a>
+            <a href="vendor-agreement.html">Vendor Agreement</a>
+            <a
+              href="https://www.instagram.com/lokaleapp?utm_source=ig_web_button_share_sheet&stkn=ZDNlZDc0MzIxNw=="
+              target="_blank"
+              rel="noopener noreferrer"
+              >Instagram</a
+            >
+          </div>
+        </div>
+        <div>© 2026 LOKALE. All rights reserved.</div>
+      </div>
+    </footer>
+
+    <script src="data.js"></script>
+    <script>
+      const brandsGrid = document.getElementById("brandsGrid");
+      const joinCard = brandsGrid.querySelector(".join-card");
+
+      function renderBrands(brandList) {
+        brandsGrid
+          .querySelectorAll(".brand-card:not(.join-card)")
+          .forEach((el) => el.remove());
+
+        brandList
+          .filter((b) => b.name && b.name.trim() !== "")
+          .forEach((brand) => {
+            const article = document.createElement("article");
+            article.className = "brand-card";
+            article.dataset.category = brand.category || "All";
+
+            const imgSrc = brand.image || "assets/logo-icon.png";
+            const linkHref = brand.url || "#";
+
+            article.innerHTML = `
+              <a href="${linkHref}" class="brand-photo">
+                <img src="${imgSrc}" alt="${brand.name}" loading="lazy" decoding="async" />
+              </a>
+              <div class="brand-meta">
+                <a href="${linkHref}">${brand.name}</a>
+                <span>↗</span>
+              </div>
+              <div class="brand-category">${brand.category || ""}</div>
+            `;
+
+            brandsGrid.insertBefore(article, joinCard);
+          });
+      }
+
+      renderBrands(typeof brands !== "undefined" ? brands : []);
+
+      const pills = document.querySelectorAll(".filter-pill");
+      pills.forEach((pill) => {
+        pill.addEventListener("click", () => {
+          pills.forEach((p) => p.classList.remove("active"));
+          pill.classList.add("active");
+
+          const filter = pill.dataset.filter;
+          const cards = brandsGrid.querySelectorAll(
+            ".brand-card:not(.join-card)",
+          );
+
+          cards.forEach((card) => {
+            const match = filter === "All" || card.dataset.category === filter;
+            card.style.display = match ? "flex" : "none";
+          });
+        });
+      });
+
+      const menuToggle = document.querySelector(".menu-toggle");
+      const navLinks = document.querySelector(".nav-links");
+
+      if (menuToggle && navLinks) {
+        menuToggle.addEventListener("click", () => {
+          const isOpen = navLinks.classList.toggle("open");
+          menuToggle.setAttribute("aria-expanded", String(isOpen));
+          menuToggle.textContent = isOpen ? "✕" : "☰";
+        });
+
+        navLinks.querySelectorAll("a").forEach((link) => {
+          link.addEventListener("click", () => {
+            navLinks.classList.remove("open");
+            menuToggle.setAttribute("aria-expanded", "false");
+            menuToggle.textContent = "☰";
+          });
+        });
+      }
+    </script>
+  </body>
+</html>

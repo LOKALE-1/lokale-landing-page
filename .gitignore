@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+bun.lock
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.claude/
+.idea/
+.aistudio/
+
+# Build & cache artifacts
+dist/
+build/
+.cache/
+*.log
+npm-debug.log*
+*.tmp*
+
+# Archive backups
+*.zip
