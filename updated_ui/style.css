@@ -1503,21 +1503,17 @@ h1, h2, h3, h4 {
     }
 
     .hero-art-backdrop img {
-        object-position: 70% 25%;
-        opacity: 0.62;
+        object-position: 76% 20%;
+        opacity: 0.38;
     }
 
     .hero-art-scrim {
         background: linear-gradient(
             180deg,
-            rgba(0, 0, 0, 0.68) 0%,
-            rgba(0, 0, 0, 0.45) 50%,
-            rgba(0, 0, 0, 0.78) 100%
+            rgba(0, 0, 0, 0.85) 0%,
+            rgba(0, 0, 0, 0.72) 55%,
+            rgba(0, 0, 0, 0.94) 100%
         );
-    }
-
-    .hero-editorial-content {
-        text-shadow: 0 2px 14px rgba(0, 0, 0, 0.75);
     }
 
     .hero-editorial-inner {

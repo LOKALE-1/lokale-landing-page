@@ -205,7 +205,7 @@ document.addEventListener("DOMContentLoaded", () => {
         ],
       },
       {
-        src: "assets/new-screen-2.png",
+        src: "assets/new-screen-2.jpeg",
         alt: "Orders & Chat screen",
         screenName: "Orders & Seller Chat",
         summary: "Coordinate collection or delivery directly with the seller.",
