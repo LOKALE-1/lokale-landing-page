@@ -375,7 +375,7 @@ document.addEventListener("DOMContentLoaded", () => {
     renderPlanA();
   }
 
-  // FAQ Chatbot Logic
+  // AI-powered Lokale chatbot (requires the Node.js backend in server.js)
   const botToggle = document.getElementById("faq-bot-toggle");
   const botWindow = document.getElementById("faq-bot-window");
   const botMessages = document.getElementById("faq-bot-messages");
@@ -383,6 +383,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const botForm = document.getElementById("faq-bot-form");
   const botInput = document.getElementById("faq-bot-input");
   const botReset = document.getElementById("faq-bot-reset");
+  const botSend = botForm?.querySelector('button[type="submit"]');
 
   if (
     botToggle &&
@@ -392,190 +393,96 @@ document.addEventListener("DOMContentLoaded", () => {
     botForm &&
     botInput
   ) {
-    const faqKnowledgeBase = [
-      {
-        label: "How buying works",
-        question: "How does buying on Lokale work?",
-        answer:
-          "Watch a brand's video, tap the product, and pay in the app. The brand is notified straight away and has 24 business hours to prepare your order for dispatch.",
-        keywords: [
-          "buy",
-          "buying",
-          "order",
-          "purchase",
-          "work",
-          "shopping",
-          "checkout",
-          "tap",
-        ],
-      },
-      {
-        label: "Delivery & PAXI",
-        question: "Is delivery included?",
-        answer:
-          "Delivery is handled by the brand and sent through PAXI. The delivery fee is added at checkout.",
-        keywords: [
-          "delivery",
-          "shipping",
-          "paxi",
-          "courier",
-          "fee",
-          "included",
-          "send",
-          "dispatch",
-        ],
-      },
-      {
-        label: "Returns & refunds",
-        question:
-          "What if I want to return something or my order doesn't arrive?",
-        answer:
-          'Start a return from your Lokale account, or email <a href="mailto:support@lokaleapp.co.za">support@lokaleapp.co.za</a>. Every request is reviewed before a refund is issued. If approved, the refund is processed through Paystack within 3-5 business days. Delivery fees and Lokale service fees are not refundable.',
-        keywords: [
-          "return",
-          "refund",
-          "arrive",
-          "missing",
-          "late",
-          "exchange",
-          "paystack",
-          "money back",
-          "cancel",
-        ],
-      },
-      {
-        label: "Who can sell",
-        question: "Who can sell on Lokale?",
-        answer:
-          "South African fashion brands selling their own products. If that's you, download the app and get started.",
-        keywords: [
-          "who",
-          "vendor",
-          "brand",
-          "eligible",
-          "criteria",
-          "sell on lokale",
-          "fashion",
-        ],
-      },
-      {
-        label: "Cities live",
-        question: "Which cities are you live in?",
-        answer:
-          "We are a proudly South African platform, currently onboarding brands nationwide.",
-        keywords: [
-          "city",
-          "cities",
-          "live",
-          "location",
-          "where",
-          "south africa",
-          "nationwide",
-          "johannesburg",
-          "cape town",
-          "durban",
-          "pretoria",
-        ],
-      },
-      {
-        label: "Payment security",
-        question: "Is payment secure?",
-        answer:
-          "Yes. We use industry-standard secure payment gateways to process all transactions safely within the app.",
-        keywords: [
-          "payment",
-          "secure",
-          "safe",
-          "safety",
-          "pay",
-          "card",
-          "gateway",
-          "scam",
-          "trust",
-        ],
-      },
-      {
-        label: "Start selling",
-        question: "How do I start selling?",
-        answer:
-          'Download Lokale, create your brand account, complete your verification, set up your payout wallet, and list your products. Post a video and link it to a product. Need help? Email <a href="mailto:support@lokaleapp.co.za">support@lokaleapp.co.za</a>.',
-        keywords: [
-          "start selling",
-          "become a vendor",
-          "apply",
-          "onboard",
-          "verification",
-          "wallet",
-          "payout",
-          "list",
-          "store",
-        ],
-      },
-      {
-        label: "iOS & Android",
-        question: "Is Lokale on iOS and Android?",
-        answer:
-          'Yes! Download it on the <a href="https://apps.apple.com/app/lokaleapp/id6789483098" target="_blank" rel="noopener noreferrer">App Store</a> or <a href="https://play.google.com/store/apps/details?id=com.lokaleza.lokalapp&pcampaignid=web_share" target="_blank" rel="noopener noreferrer">Google Play</a>.',
-        keywords: [
-          "ios",
-          "android",
-          "app store",
-          "google play",
-          "download",
-          "iphone",
-          "phone",
-          "mobile",
-        ],
-      },
+    const suggestedQuestions = [
+      "How does buying on Lokale work?",
+      "How does PAXI delivery work?",
+      "How do returns and refunds work?",
+      "How can my brand start selling?",
+      "Is payment secure?",
+      "Where can I download the app?",
     ];
+    const conversation = [];
 
-    const addMessage = (html, sender = "bot") => {
-      const msg = document.createElement("div");
-      msg.className = `bot-msg ${sender}`;
-      msg.innerHTML = html;
-      botMessages.appendChild(msg);
-      botMessages.scrollTop = botMessages.scrollHeight;
-    };
+    const addMessage = (text, sender = "bot") => {
+      const row = document.createElement("div");
+      row.className = `bot-msg-row ${sender}`;
 
-    const findBestAnswer = (query) => {
-      const clean = query.toLowerCase().trim();
-      let bestMatch = null;
-      let highestScore = 0;
+      if (sender === "bot") {
+        const avatar = document.createElement("div");
+        avatar.className = "bot-msg-avatar";
+        avatar.setAttribute("aria-hidden", "true");
 
-      faqKnowledgeBase.forEach((item) => {
-        let score = 0;
-        if (item.question.toLowerCase().includes(clean)) score += 5;
-        item.keywords.forEach((kw) => {
-          if (clean.includes(kw)) score += kw.includes(" ") ? 3 : 2;
-        });
-        if (score > highestScore) {
-          highestScore = score;
-          bestMatch = item;
-        }
-      });
-
-      if (bestMatch && highestScore > 0) {
-        return bestMatch.answer;
+        const img = document.createElement("img");
+        img.src = "assets/logo-full.png"; // Swap to a square brand/agent portrait if preferred
+        img.alt = "Lokale";
+        avatar.appendChild(img);
+        row.appendChild(avatar);
       }
 
-      return 'I couldn’t find an exact match for that in our FAQs. Tap a topic below, or email our team at <a href="mailto:support@lokaleapp.co.za">support@lokaleapp.co.za</a> for direct help.';
+      const msg = document.createElement("div");
+      msg.className = `bot-msg ${sender}`;
+      // Use textContent: AI output and user input must not be treated as HTML.
+      msg.textContent = text;
+
+      row.appendChild(msg);
+      botMessages.appendChild(row);
+      botMessages.scrollTop = botMessages.scrollHeight;
+      return msg;
     };
 
-    const handleUserQuery = (text) => {
+    const setLoading = (loading) => {
+      if (botSend) {
+        botSend.disabled = loading;
+        botSend.textContent = loading ? "..." : "Send";
+      }
+      botInput.disabled = loading;
+      botWindow.querySelector(".faq-bot-status").textContent = loading
+        ? "Thinking…"
+        : "AI assistant · Ask me anything";
+    };
+
+    const askAI = async (text) => {
       addMessage(text, "user");
-      setTimeout(() => {
-        addMessage(findBestAnswer(text), "bot");
-      }, 250);
+      conversation.push({ role: "user", content: text });
+      setLoading(true);
+      const typing = addMessage("Thinking…", "bot");
+
+      try {
+        const response = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ messages: conversation.slice(-12) }),
+        });
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) {
+          throw new Error(data.error || "The AI service could not respond.");
+        }
+        const reply =
+          typeof data.reply === "string" && data.reply.trim()
+            ? data.reply.trim()
+            : "Sorry, I couldn't create a reply just now. Please try again.";
+        typing.textContent = reply;
+        conversation.push({ role: "assistant", content: reply });
+      } catch (error) {
+        typing.textContent = error.message.includes("Failed to fetch")
+          ? "I can't reach the AI server. Please start the Lokale server and try again."
+          : error.message || "Sorry, something went wrong. Please try again.";
+      } finally {
+        setLoading(false);
+        botMessages.scrollTop = botMessages.scrollHeight;
+      }
     };
 
     const renderChips = () => {
       botChips.innerHTML = "";
-      faqKnowledgeBase.forEach((item) => {
+      suggestedQuestions.forEach((question) => {
         const chip = document.createElement("button");
         chip.type = "button";
         chip.className = "faq-chip";
-        chip.textContent = item.label;
-        chip.addEventListener("click", () => handleUserQuery(item.question));
+        chip.textContent = question;
+        chip.addEventListener("click", () => {
+          if (!botInput.disabled) askAI(question);
+        });
         botChips.appendChild(chip);
       });
     };
@@ -583,48 +490,42 @@ document.addEventListener("DOMContentLoaded", () => {
     const setBotOpen = (open) => {
       botWindow.classList.toggle("hidden", !open);
       botToggle.setAttribute("aria-expanded", String(open));
-      botToggle.querySelector(".icon-open").classList.toggle("hidden", open);
-      botToggle.querySelector(".icon-close").classList.toggle("hidden", !open);
-      if (open) {
-        botInput.focus();
-      }
+      botToggle.querySelector(".icon-open")?.classList.toggle("hidden", open);
+      botToggle.querySelector(".icon-close")?.classList.toggle("hidden", !open);
+      if (open) botInput.focus();
     };
 
     const initChat = () => {
+      conversation.length = 0;
       botMessages.innerHTML = "";
       addMessage(
-        "Hey! 👋 Ask me anything about buying, PAXI delivery, returns, or selling on Lokale.",
+        "Hi! 👋 I'm the Lokale AI assistant. Ask me about shopping, delivery, returns, payments, or selling on Lokale.",
       );
       renderChips();
+      setLoading(false);
     };
 
     botToggle.addEventListener("click", () => {
-      const willOpen = botWindow.classList.contains("hidden");
-      setBotOpen(willOpen);
+      setBotOpen(botWindow.classList.contains("hidden"));
     });
 
     document.querySelectorAll('a[href="#faq"]').forEach((link) => {
-      link.addEventListener("click", (e) => {
-        e.preventDefault();
+      link.addEventListener("click", (event) => {
+        event.preventDefault();
         setBotOpen(true);
       });
     });
 
-    if (botReset) {
-      botReset.addEventListener("click", initChat);
-    }
-
-    botForm.addEventListener("submit", (e) => {
-      e.preventDefault();
+    botReset?.addEventListener("click", initChat);
+    botForm.addEventListener("submit", (event) => {
+      event.preventDefault();
       const text = botInput.value.trim();
-      if (!text) return;
+      if (!text || botInput.disabled) return;
       botInput.value = "";
-      handleUserQuery(text);
+      askAI(text);
     });
 
     initChat();
-    if (window.lucide) {
-      lucide.createIcons();
-    }
+    if (window.lucide) lucide.createIcons();
   }
 });

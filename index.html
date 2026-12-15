@@ -9,6 +9,377 @@
       content="Lokale helps South African fashion brands turn their videos into sales through short-form video and social commerce."
     />
     <link rel="stylesheet" href="style.css" />
+
+    <style>
+      .faq-bot-toggle {
+        position: fixed;
+        right: 24px;
+        bottom: 24px;
+        z-index: 9998;
+        width: 60px;
+        height: 60px;
+        border: 0;
+        border-radius: var(--radius-full);
+        background: var(--brand-yellow);
+        color: var(--bg-dark);
+        box-shadow:
+          0 18px 42px rgba(0, 0, 0, 0.75),
+          var(--shadow-yellow);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: var(--transition);
+      }
+      .faq-bot-toggle:hover {
+        background: var(--brand-yellow-hover);
+        transform: translateY(-4px) scale(1.04);
+        box-shadow:
+          0 24px 48px rgba(0, 0, 0, 0.85),
+          0 0 28px rgba(239, 255, 0, 0.28);
+      }
+      .faq-bot-toggle svg {
+        width: 25px;
+        height: 25px;
+      }
+      .faq-bot-toggle .hidden,
+      .faq-bot-window.hidden {
+        display: none !important;
+      }
+
+      /* Offset back-to-top button so it doesn't overlap the chatbot toggle */
+      .back-to-top {
+        bottom: 98px !important;
+        right: 30px !important;
+      }
+
+      .faq-bot-window {
+        position: fixed;
+        right: 24px;
+        bottom: 98px;
+        z-index: 9999;
+        width: min(390px, calc(100vw - 32px));
+        height: min(580px, calc(100vh - 126px));
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        border: 0;
+        border-radius: var(--radius-lg);
+        background: rgba(14, 14, 14, 0.9);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        color: var(--text-primary);
+        box-shadow:
+          0 28px 80px rgba(0, 0, 0, 0.9),
+          0 8px 24px rgba(0, 0, 0, 0.65),
+          0 0 36px rgba(239, 255, 0, 0.08);
+        font-family: var(--font-main);
+        animation:
+          botHoverFloat 4.5s ease-in-out infinite,
+          botPopIn 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+      }
+
+      @keyframes botPopIn {
+        from {
+          opacity: 0;
+          transform: translateY(14px) scale(0.98);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      @keyframes botHoverFloat {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-6px);
+        }
+      }
+
+      .faq-bot-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 18px;
+        background: rgba(22, 22, 22, 0.72);
+        border: 0;
+      }
+
+      .faq-bot-brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .faq-bot-avatar {
+        position: relative;
+        width: 42px;
+        height: 42px;
+        border-radius: 14px;
+        background: rgba(0, 0, 0, 0.65);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 6px;
+        flex-shrink: 0;
+      }
+
+      .faq-bot-avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+
+      .faq-bot-online-dot {
+        position: absolute;
+        bottom: -2px;
+        right: -2px;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--brand-yellow);
+        box-shadow: 0 0 0 2px #141414;
+      }
+
+      .faq-bot-logo-img {
+        height: 18px;
+        width: auto;
+        display: block;
+      }
+
+      .faq-bot-status {
+        font-size: 11.5px;
+        color: var(--text-secondary);
+        margin-top: 4px;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .faq-bot-reset {
+        background: rgba(255, 255, 255, 0.05);
+        border: 0;
+        color: var(--text-secondary);
+        border-radius: var(--radius-full);
+        padding: 6px 12px;
+        cursor: pointer;
+        font-family: inherit;
+        font-size: 11.5px;
+        font-weight: 600;
+        transition: var(--transition);
+      }
+
+      .faq-bot-reset:hover {
+        color: var(--brand-yellow);
+        background: rgba(239, 255, 0, 0.1);
+      }
+
+      /* Scrollable area with hidden scrollbars */
+      .faq-bot-messages {
+        padding: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        overflow-y: auto;
+        flex: 1;
+        scroll-behavior: smooth;
+        background-image: radial-gradient(
+          rgba(255, 255, 255, 0.04) 1px,
+          transparent 1px
+        );
+        background-size: 20px 20px;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+
+      .faq-bot-messages::-webkit-scrollbar {
+        display: none;
+      }
+
+      .bot-msg-row {
+        display: flex;
+        align-items: flex-end;
+        gap: 8px;
+        max-width: 90%;
+      }
+
+      .bot-msg-row.bot {
+        align-self: flex-start;
+      }
+
+      .bot-msg-row.user {
+        align-self: flex-end;
+        flex-direction: row-reverse;
+      }
+
+      .bot-msg-avatar {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.06);
+        padding: 4px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+
+      .bot-msg-avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+
+      .bot-msg {
+        padding: 11px 14px;
+        border-radius: var(--radius-md);
+        font-size: 13.5px;
+        line-height: 1.55;
+        overflow-wrap: anywhere;
+      }
+
+      .bot-msg.bot {
+        background: rgba(26, 26, 26, 0.92);
+        color: var(--text-primary);
+        border: 0;
+        border-bottom-left-radius: 4px;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      }
+
+      .bot-msg.user {
+        background: var(--brand-yellow);
+        color: var(--bg-dark);
+        font-weight: 500;
+        border: 0;
+        border-bottom-right-radius: 4px;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      }
+
+      .bot-msg a {
+        color: var(--brand-yellow);
+        text-decoration: underline;
+      }
+
+      .bot-msg.user a {
+        color: var(--bg-dark);
+        font-weight: 700;
+      }
+
+      .faq-bot-suggestions {
+        padding: 8px 14px 10px;
+        display: flex;
+        gap: 7px;
+        flex-wrap: wrap;
+        max-height: 92px;
+        overflow-y: auto;
+        border: 0;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+
+      .faq-bot-suggestions::-webkit-scrollbar {
+        display: none;
+      }
+
+      .faq-chip {
+        border: 0;
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--text-secondary);
+        border-radius: var(--radius-full);
+        padding: 6px 12px;
+        font-family: inherit;
+        font-size: 11.5px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: var(--transition);
+      }
+
+      .faq-chip:hover {
+        color: var(--brand-yellow);
+        background: rgba(239, 255, 0, 0.12);
+      }
+
+      .faq-bot-form {
+        display: flex;
+        gap: 8px;
+        padding: 12px 14px;
+        border: 0;
+        background: rgba(18, 18, 18, 0.85);
+      }
+
+      .faq-bot-input {
+        min-width: 0;
+        flex: 1;
+        border: 0;
+        border-radius: var(--radius-full);
+        padding: 10px 16px;
+        background: rgba(255, 255, 255, 0.07);
+        color: var(--text-primary);
+        font: inherit;
+        font-size: 13.5px;
+        outline: none;
+        transition: var(--transition);
+      }
+
+      .faq-bot-input::placeholder {
+        color: var(--text-secondary);
+      }
+
+      .faq-bot-input:focus {
+        background: rgba(255, 255, 255, 0.12);
+        box-shadow: 0 0 0 1px rgba(239, 255, 0, 0.45);
+      }
+
+      .faq-bot-send {
+        border: 0;
+        border-radius: var(--radius-full);
+        padding: 0 18px;
+        background: var(--brand-yellow);
+        color: var(--bg-dark);
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: var(--transition);
+      }
+
+      .faq-bot-send:hover:not(:disabled) {
+        background: var(--brand-yellow-hover);
+        box-shadow: var(--shadow-yellow);
+      }
+
+      .faq-bot-send:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+
+      @media (max-width: 480px) {
+        .faq-bot-toggle {
+          right: 16px;
+          bottom: 16px;
+          width: 54px;
+          height: 54px;
+        }
+        .back-to-top {
+          right: 20px !important;
+          bottom: 82px !important;
+        }
+        .faq-bot-window {
+          right: 8px;
+          bottom: 80px;
+          width: calc(100vw - 16px);
+          height: min(580px, calc(100vh - 100px));
+          border-radius: var(--radius-md);
+        }
+      }
+    </style>
+
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
@@ -680,6 +1051,103 @@
         <p>&copy; 2026 LOKALE. All rights reserved.</p>
       </div>
     </footer>
+
+    <!-- Floating Lokale FAQ chatbot -->
+    <section
+      id="faq-bot-window"
+      class="faq-bot-window hidden"
+      role="dialog"
+      aria-label="Lokale help chatbot"
+      aria-modal="false"
+    >
+      <header class="faq-bot-header">
+        <div class="faq-bot-brand">
+          <div class="faq-bot-avatar">
+            <img src="assets/logo-full.png" alt="Lokale Assistant Avatar" />
+            <span class="faq-bot-online-dot" aria-hidden="true"></span>
+          </div>
+          <div>
+            <img
+              src="assets/logo-full.png"
+              alt="Lokale"
+              class="faq-bot-logo-img"
+            />
+            <div class="faq-bot-status">AI Assistant · Ask me anything</div>
+          </div>
+        </div>
+        <button
+          type="button"
+          id="faq-bot-reset"
+          class="faq-bot-reset"
+          aria-label="Restart chat"
+        >
+          Restart
+        </button>
+      </header>
+      <div
+        id="faq-bot-messages"
+        class="faq-bot-messages"
+        aria-live="polite"
+        aria-relevant="additions text"
+      ></div>
+      <div
+        id="faq-bot-chips"
+        class="faq-bot-suggestions"
+        aria-label="Suggested questions"
+      ></div>
+      <form id="faq-bot-form" class="faq-bot-form">
+        <input
+          id="faq-bot-input"
+          class="faq-bot-input"
+          type="text"
+          placeholder="Ask about Lokale..."
+          autocomplete="off"
+          aria-label="Your question"
+          maxlength="500"
+          required
+        />
+        <button class="faq-bot-send" type="submit" aria-label="Send message">
+          Send
+        </button>
+      </form>
+    </section>
+    <button
+      type="button"
+      id="faq-bot-toggle"
+      class="faq-bot-toggle"
+      aria-label="Open Lokale chatbot"
+      aria-expanded="false"
+      aria-controls="faq-bot-window"
+    >
+      <svg
+        class="icon-open"
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path
+          d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 8.4 8.4 0 0 1-4-.9L3 21l1.9-5.5a8.4 8.4 0 0 1-.9-4A8.5 8.5 0 0 1 12.5 3h.5a8.5 8.5 0 0 1 8 8v.5Z"
+        />
+      </svg>
+      <svg
+        class="icon-close hidden"
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="m18 6-12 12M6 6l12 12" />
+      </svg>
+    </button>
 
     <script>
       lucide.createIcons();
