@@ -154,12 +154,12 @@
             article.className = "brand-card";
             article.dataset.category = brand.category || "All";
 
-            const imgSrc = brand.image || "assets/logo-icon.png";
+            const imgSrc = brand.image || "assets/brand-placeholder.jpg";
             const linkHref = brand.url || "#";
 
             article.innerHTML = `
               <a href="${linkHref}" class="brand-photo">
-                <img src="${imgSrc}" alt="${brand.name}" loading="lazy" decoding="async" />
+                <img src="${imgSrc}" alt="${brand.name}" loading="lazy" />
               </a>
               <div class="brand-meta">
                 <a href="${linkHref}">${brand.name}</a>
